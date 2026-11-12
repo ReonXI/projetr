@@ -1,0 +1,19 @@
+[project]
+name = "django-5-2"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "ReonXI", email = "dridi.ahmed.2@esprit.tn" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "django==5.2.*",
+]
+
+[project.scripts]
+django-5-2 = "django_5_2:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
