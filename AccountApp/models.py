@@ -23,6 +23,10 @@ class User(AbstractUser):
 
 
 class Specialty(models.Model):
+    class Meta:
+        verbose_name = 'Spécialité'
+        verbose_name_plural = 'Spécialités'
+
     name = models.CharField(max_length=100)
 
     def __str__(self):
@@ -30,6 +34,10 @@ class Specialty(models.Model):
 
 
 class Doctor(User):
+    class Meta:
+        verbose_name = 'Médecin'
+        verbose_name_plural = 'Médecins'
+
     license_number = models.CharField(
         max_length=6,
         unique=True,
@@ -46,6 +54,10 @@ class Doctor(User):
 
 
 class Patient(User):
+    class Meta:
+        verbose_name = 'Patient'
+        verbose_name_plural = 'Patients'
+
     national_id = models.CharField(
         max_length=8,
         unique=True,
