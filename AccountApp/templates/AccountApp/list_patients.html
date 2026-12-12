@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des patients</title>
+</head>
+<body>
+    <h1>Liste des patients</h1>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prenom</th>
+                <th>CIN</th>
+                <th>Rendez-vous</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in patients %}
+                <tr>
+                    <td>{{ patient.last_name }}</td>
+                    <td>{{ patient.first_name }}</td>
+                    <td>{{ patient.national_id }}</td>
+                    <td>
+                        <a href="{% url 'mes_rdv' patient.id %}">
+                            Mes rendez-vous
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">Aucun patient.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><a href="{% url 'liste_medecins' %}">Liste des medecins</a></p>
+</body>
+</html>

@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Supprimer un rendez-vous</title>
+</head>
+<body>
+    <h1>Confirmation de suppression</h1>
+
+    <p>Voulez-vous vraiment supprimer ce rendez-vous ?</p>
+
+    <p>{{ object }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmer la suppression</button>
+    </form>
+
+    <p>
+        <a href="{% url 'mes_rdv' object.patient_id %}">
+            Annuler et retourner
+        </a>
+    </p>
+</body>
+</html>

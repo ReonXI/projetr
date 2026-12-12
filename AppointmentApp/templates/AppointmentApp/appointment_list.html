@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des rendez-vous</title>
+</head>
+<body>
+    <h1>Tous les rendez-vous</h1>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Date</th>
+            <th>Medecin</th>
+            <th>Patient</th>
+            <th>Statut</th>
+            <th>Details</th>
+        </tr>
+        {% for rdv in rendez_vous %}
+            <tr>
+                <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+                <td>{{ rdv.doctor }}</td>
+                <td>{{ rdv.patient }}</td>
+                <td>{{ rdv.get_status_display }}</td>
+                <td>
+                    <a href="{% url 'rdv_detail' rdv.pk %}">Details</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">Aucun rendez-vous.</td></tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="{% url 'liste_patients' %}">Liste des patients</a></p>
+</body>
+</html>
